@@ -77,6 +77,12 @@ While in the first line and the third line (scores related to the verified ident
   <img src="https://github.com/smlacava/wapp/blob/main/scores_csv_explained.png" width="450" title="The csv file containing raw data">
 </p>
 
+After the selection of the required data settings, it is possible to insert the related csv file through the **Input file** button. Note that, for further analysis, the extracted or estimated FMR, FNMR, IAPMR, APCER, and BPCER will be memorized. Therefore, it is possible to perform the simulation in different scenarios without inserting the csv file again, and using the default data setting (i.e., **from ROCs**).
+
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/input_button.png" width="1000" title="Input file button">
+</p>
+
 ## <span style="color:blue">TO DO</span>
 
 <p align="center">
