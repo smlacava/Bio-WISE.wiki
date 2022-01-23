@@ -83,6 +83,12 @@ After the selection of the required data settings, it is possible to insert the 
   <img src="https://github.com/smlacava/wapp/blob/main/input_button.png" width="1000" title="Input file button">
 </p>
 
+However, if you have any doubts about how to set the file for the required setting, you can select such a setting through the **radio buttons** and then download an example file through the **Example button**.
+
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/example_button.png" width="1000" title="Example button">
+</p>
+
 ## <span style="color:blue">TO DO</span>
 
 <p align="center">
