@@ -24,7 +24,7 @@ After a brief description about the simulator, you can find the **input area**, 
 - Performance simulation from estimated scores from matcher and PAD
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/input_area.png" width="1000" title="Input area">
+  <img src="https://github.com/smlacava/wapp/blob/main/input_area.png" width="800" title="Input area">
 </p>
 
 As previously cited, data from matcher and PAD can be inserted through a csv file, containing values related to a single type of data on different lines (or rows).
@@ -43,7 +43,7 @@ The first setting (i.e., **computation from ROCs**) requires a csv file with dat
 - **BPCER** (**Bona-fide Presentation Classification Error Rate**, previously known as False Rejection Rate or FRR in PADs), identifying the proportion of genuine samples classified as impostors by the matcher at different decision thresholds
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/roc_setting.png" width="1000" title="Left setting">
+  <img src="https://github.com/smlacava/wapp/blob/main/roc_setting.png" width="800" title="Left setting">
 </p>
 
 All these values can either be inserted as percentages (e.g., 0, 3, 30.1, 43, 45.3, 67, 90.9, 100) or fractions between 0 and 1, where 1 corresponds to 100% (e.g., 0, 0.03, 0.301, 0.43, 0.453, 0.0.67, 0.909, 1). The webapp will automatically recognize the format by assuming that data is presented as percentages whenever any of the values is greater than 1, as fractions otherwise.
@@ -66,7 +66,7 @@ The second setting (i.e., **computation from raw scores**) requires a csv file w
 The simulator will automatically estimate FMR, FNMR, IAPMR, APCER, and BPCER from these data, assuming a decision threshold step equal to 0.01 (or 1%), evaluating all the thresholds between 0 and 1 (or 0% and 100%).
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/raw_setting.png" width="1000" title="Right setting">
+  <img src="https://github.com/smlacava/wapp/blob/main/raw_setting.png" width="800" title="Right setting">
 </p>
 
 As in the previous setting, it is possible to insert only 2 lines (i.e., scores related to the verified identity and the IDs) for estimating performance related to the only matcher, or all the 4 lines to perform the full assessment.
@@ -80,21 +80,53 @@ While in the first line and the third line (scores related to the verified ident
 After the selection of the required data settings, it is possible to insert the related csv file through the **Input file** button. Note that, for further analysis, the extracted or estimated FMR, FNMR, IAPMR, APCER, and BPCER will be memorized. Therefore, it is possible to perform the simulation in different scenarios without inserting the csv file again, and using the default data setting (i.e., **from ROCs**).
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/input_button.png" width="1000" title="Input file button">
+  <img src="https://github.com/smlacava/wapp/blob/main/input_button.png" width="800" title="Input file button">
 </p>
 
 However, if you have any doubts about how to set the file for the required setting, you can select such a setting through the **radio buttons** and then download an example file through the **Example button**.
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/example_button.png" width="1000" title="Example button">
+  <img src="https://github.com/smlacava/wapp/blob/main/example_button.png" width="800" title="Example button">
 </p>
 
-## <span style="color:blue">TO DO</span>
+## <span style="color:blue">The Scenario</span>
+
+In order to perform the simulation, you must select the scenario.
+
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/parameters.png" width="800" title="Scenario">
+</p>
+
+Therefore, you must select 2 different parameters:
+- The prior probability of being attacked by spoofs **w**
+- The specific operational point chosen for the PAD, set by **APCER ≤ p%** or **BPCER ≤ p%**
+
+Note that, once you choose between **APCER ≤ p%** and **BPCER ≤ p%**, the parameter which has not been chosen will be determined accordingly. For example, if you select **APCER ≤ 5%**, then **BPCER** will be assumed to be the value for which **APCER** corresponds to such value.
+
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/p_example.png" width="800" title="Example">
+</p>
+
+Furthermore, note that whenever the selected operational point is not present for the chosen parameter, the smaller value closest to the value **p** will be considered.
+
+Note that scenario selection is not required if you need to analyze the matcher-only or the PAD-only performance, without fusing them.
+
+## <span style="color:blue">The Simulation</span>
+
+Once you uploaded the file and selected the simulation scenario, you can finally perform your simulation. The webapp is able to provide the results into two different ways:
+- You can download a csv file containing the results into a textual form through the "**Report generation** button
+- You can display results graphically on the webapp through the "**Performance evaluation**" button
+
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/simulation_buttons.png" width="800" title="Simulation">
+</p>
+
+Note that in the second case, you can simply download the produced images by right-clicking with your mouse/pad and selecting "Save as" (or a similar sentence) from the window which will be shown.
 
 <p align="center">
   <img src="https://github.com/smlacava/wapp/blob/main/performance.png" width="800" title="Performance">
 </p>
 
 
-Go to the [**Wiki**](https://github.com/smlacava/wapp/wiki) for further information about the simulator.
+Go to the other sections of the [**Wiki**](https://github.com/smlacava/wapp/wiki) for further information about the simulator.
 	        
