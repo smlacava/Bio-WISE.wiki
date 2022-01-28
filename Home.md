@@ -18,5 +18,5 @@ For this reason, we developed a **web application** making the simulator usable 
 
 Go to the [**Wiki**](https://github.com/smlacava/wapp/wiki) for further information about:
 - The [**rationale**](https://github.com/smlacava/wapp/wiki/Rationale) behind the simulator
-- The **terminology** and the metrics
+- The [**terminology**](https://github.com/smlacava/wapp/wiki/Metrics-and-Terminology) and the involved metrics
 - How to use the [**webapp**](https://github.com/smlacava/wapp/wiki/The-Webapp)
