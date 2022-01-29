@@ -6,7 +6,7 @@ The evaluation of a biometric matcher and a PAD (presentation attack detector), 
   <img src="https://github.com/smlacava/wapp/blob/main/ROC.png" width="400" title="ROC curve">
 </p>
 
-The FPR is represented by different names, depending on the considered system (matcher, PAD, or the integration between them), but always represents the proportion of erroneous attempts (either malicious or not) incorrectly accepted by the system. For example, how many times fingerprints which do not belong to the aimed identity are attributed to such ID in a fingerprint verification system, or how many times a PAD considered fake fingerprints as live ones.
+The FPR is represented by different names, depending on the considered system (matcher, PAD, or the integration between them), but always represents the proportion of erroneous attempts (either malicious or not) incorrectly accepted by the system. For example, how many times fingerprints which do not belong to the aimed identity (i.e., impostor attempts) are attributed to such ID in a fingerprint verification system, or how many times a PAD considered fake fingerprints as live ones.
 
 Similarly, the GPR represents the proportion of genuine (i.e., correct) attempts that are accepted by the system with respect to the total number of genuine attempts.
 
@@ -16,9 +16,25 @@ In order to ease the comprehension, let's analyze the following example. Here, w
   <img src="https://github.com/smlacava/wapp/blob/main/FPR.png" width="1000" title="Example">
 </p>
 
-These metrics have different names based on the considered system (matcher, PAD, or the fusion between them) and on the different property which is analyzed. Therefore, in the following paragraphs, we introduced them by following the ISO terminology (ISO/IEC 30107 and ISO/IEC 19989).
+From the FPR and the GPR it is possible to compute other two metrics, namely **Genuine Negative Rate** (**GNR**) and **False Negative Rate** (**FNR**), which assess the proportion of negative (impostor) samples correctly classified as negative and the proportion of positive samples wrongly classified as negative, respectively:
+
+<p align="center">
+  <img src="https://latex.codecogs.com/svg.latex?&space;GNR = 1 - FPR" title="GNR = 1 - FPR" />
+</p>
+<p align="center">
+  <img src="https://latex.codecogs.com/svg.latex?&space;FNR = 1 - GPR" title="FNR = 1 - GPR" />
+</p>
+
+These metrics have different names based on the considered system (matcher, PAD, or the fusion between them) and on the different property which is analyzed. Therefore, in the following paragraphs, we introduced them by following the **ISO terminology**.
 
 ## <span style="color:blue">Matcher-related terminology</span>
+
+Also known as **False Acceptance Rate** (**FAR**), the FPR takes the name of **False Match Rate** (**FMR**) when we consider the biometric matcher (e.g., a verification system). Therefore, this metric represents the proportion of impostor attempts that are falsely declared to match an identity that is not the correct one.
+
+Also known as **False Rejection Rate** (**FRR**), the FNR takes the name of **False Non-Match Rate** (**FNMR**) when we consider the biometric matcher. Therefore, this metric represents the proportion of genuine attempts that are falsely declared not to match its own identity.
+
+When considering the performance of a matcher with respect to presentation attacks, it is also useful to consider the **Impostor Attack Presentation Match Rate** (**IAPMR**), also known as **Spoof-False Acceptance Rate** (**SFAR**). This metric represents the proportion of impostor presentation attacks using the same **PAI** (**Presentation Attack Instrument**) species in which the target reference is matched.
+
 
 ## <span style="color:blue">PAD-related terminology</span>
 
