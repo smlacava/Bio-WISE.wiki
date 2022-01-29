@@ -58,8 +58,19 @@ The system composed of the biometric matcher with embedded PAD can be characteri
 - the zero-effort attacks one (FMR)
 - the presentation attacks one (IAPMR)
 
-Moreover, the system introduces the Global False Match Rate (GFMR), representing the final acceptance rate of the integrated system
+<p align="center">
+<img src="https://latex.codecogs.com/svg.image?GAR&space;=&space;GAR\begin{pmatrix}M\end{pmatrix}*\begin{pmatrix}1-BPCER\begin{pmatrix}F\end{pmatrix}\end{pmatrix}" title="GAR = GAR(M)⋅(1-BPCER(F))" />
+</p>
+<p align="center">
+<img src="https://latex.codecogs.com/svg.image?FMR&space;=&space;FMR\begin{pmatrix}M\end{pmatrix}*\begin{pmatrix}1-BPCER\begin{pmatrix}F\end{pmatrix}\end{pmatrix}" title="FMR = FMR(M)⋅(1-BPCER(F))" />
+</p>
+<p align="center">
+<img src="https://latex.codecogs.com/svg.image?IAPMR&space;=&space;IAPMR\begin{pmatrix}M\end{pmatrix}*APCER\begin{pmatrix}F\end{pmatrix}" title="IAPMR = IAPMR(M)⋅APCER(F)" />
+</p>
 
+As explained in detail in the [Rationale section](https://github.com/smlacava/wapp/wiki/Rationale) of the wiki, <img src="https://latex.codecogs.com/svg.latex?&space;M = s_{M} > s^*_{M}" title="M = s_{M} > s^*_{M}" /> is a boolean event which define if the access is granted to a certain user when the matching score <img src="https://latex.codecogs.com/svg.latex?&space;s_{M}" title="s_{M}" /> between the input image and the user’s claimed identity templates is over a given acceptance threshold <img src="https://latex.codecogs.com/svg.latex?&space;s^*_{M}" title="s^*_{M}" />, while <img src="https://latex.codecogs.com/svg.latex?&space;F = s_{F} > s^*_{F}" title="F = s_{F} > s^*_{F}" /> is another boolean event which defines if the liveness detector gives the classification of a certain input sample as alive when the liveness score <img src="https://latex.codecogs.com/svg.latex?&space;s_{F}" title="s_{F}" />, obtained by the analysis of the feature set extracted from the input image, is over a certain liveness threshold <img src="https://latex.codecogs.com/svg.latex?&space;s^*_{F}" title="s^*_{F}" />. Therefore, the **M** event is related to the fixed matching threshold (e.g., **GAR(M)** is the Genuine Acceptance Rate at such threshold value), while the **F** event is related to the chosen scenario set when using the simulator in terms of fixed **PAD's operational point** (**APCER ≤ p%** or **BPCER ≤ p%**). Note that the choice of PAD's operational point is always related to both APCER and BPCER since, once one among the two scenarios is set, the other parameter is computed accordingly (e.g., if APCER ≤ p% is chosen, then BPCER is obtained as the value shown at the same threshold which identify APCER ≤ p%), as explained in the [**Webapp section**](https://github.com/smlacava/wapp/wiki/The-Webapp) of the wiki.
+
+Moreover, the system introduces the **Global False Match Rate** (**GFMR**), representing the final acceptance rate of the integrated system, taking into account the **probability of a presentation attack** (**w** in our [**webapp**](https://livdet.pythonanywhere.com/), [which denotes the relative cost of presentation attacks with respect to zero-effort impostors](https://link.springer.com/chapter/10.1007/978-3-319-92627-8_20)).
 
 <p align="center">
 <img src="https://latex.codecogs.com/svg.image?GFMR\begin{pmatrix}M,&space;F\end{pmatrix}&space;=&space;FMR\begin{pmatrix}M,&space;F\end{pmatrix}*\begin{pmatrix}1-w\end{pmatrix}&plus;IAPMR\begin{pmatrix}M,&space;F\end{pmatrix}*w" title="GFMR\begin{pmatrix}M, F\end{pmatrix} = FMR\begin{pmatrix}M, F\end{pmatrix}*\begin{pmatrix}1-w\end{pmatrix}+IAPMR\begin{pmatrix}M, F\end{pmatrix}*w" />
