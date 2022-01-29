@@ -25,7 +25,27 @@ From the FPR and the TPR it is possible to compute other two metrics, namely **T
   <img src="https://latex.codecogs.com/svg.latex?&space;FNR = 1 - TPR" title="FNR = 1 - TPR" />
 </p>
 
-These metrics have different names based on the considered system (matcher, PAD, or the fusion between them) and on the different property which is analyzed. Therefore, in the following paragraphs, we introduced them by following the **ISO terminology**.
+Another metric that characterizes a system is the **Equal Error Rate** (**EER**), representing the point where the FPR is equal (or most similar) to the FNR. When it is possible to find a threshold value for which FPR=FNR, then the EER is equal to their values, otherwise, it is possible to compute it by considering the threshold (**thr**) at which their value is most similar:
+
+<p align="center">
+  <img src="https://latex.codecogs.com/svg.image?EER&space;=&space;\frac{FPR(thr)+FNR(thr))}{2}" title="EER = \frac{FPR(thr)+FNR(thr))}{2}" />
+</p>
+
+Recalling the relationship **FNR = 1 - TPR**, it is straightforward to compute such value in the previous example:
+
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/EER.png" width="600" title="Example-EER">
+</p>
+
+Usually, the system is also evaluated in terms of **Confusion Matrix**, highlighting the performance of the system at a fixed threshold in terms of correctly and wrongly classified samples of the various classes or in terms of proportions representing them. The webapp provides the Confusion Matrix obtained at the threshold value on which the EER is computed, following the latter representation:
+
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/CM.png" width="400" title="Confusion Matrix">
+</p>
+
+Once the ROC curve is obtained, the system can also be characterized as the area under such curve (**AUC**), since the higher such value, having a range between 0 and 1, the better tends to be the system. However, note that even a system having a lower AUC value than a second one can be better than the latter because it responds better in the desired scenario.
+
+These metrics have different names based on the considered system (matcher, PAD, or the fusion between them) and on the different property which is analyzed. Therefore, in the following paragraphs, we introduce them by following the **ISO terminology**.
 
 ## <span style="color:blue">Matcher-related terminology</span>
 
@@ -75,8 +95,5 @@ Moreover, the system introduces the **Global False Match Rate** (**GFMR**), repr
 <p align="center">
 <img src="https://latex.codecogs.com/svg.image?GFMR\begin{pmatrix}M,&space;F\end{pmatrix}&space;=&space;FMR\begin{pmatrix}M,&space;F\end{pmatrix}*\begin{pmatrix}1-w\end{pmatrix}&plus;IAPMR\begin{pmatrix}M,&space;F\end{pmatrix}*w" title="GFMR\begin{pmatrix}M, F\end{pmatrix} = FMR\begin{pmatrix}M, F\end{pmatrix}*\begin{pmatrix}1-w\end{pmatrix}+IAPMR\begin{pmatrix}M, F\end{pmatrix}*w" />
 </p>
-
-## <span style="color:blue">Other metrics</span>
-CM, EER, AUC
 
 Go to the [**Wiki**](https://github.com/smlacava/wapp/wiki) for further information about the simulator and the webapp.
