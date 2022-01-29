@@ -1,6 +1,6 @@
 # <span style="color:blue">Performance analysis</span>
 
-The evaluation of a biometric matcher and a PAD (presentation attack detector), as well as their fusion, is based on a series of metrics that define their effectiveness from different points of view. In particular, the simulator considers their **Receiver Operating Characteristics (ROC) curves**, and the metrics behind them, in order to evaluate them in a quantitative way. A ROC (Receiver Operating Characteristic) curve is a graphical plot that illustrates the discriminative capability of a classification system at various threshold settings. The simulator considers the ROC curves related to the **Genuine Positive Rate** (**GPR**) values at different **False Positive Rate** (**FPR**) values, computed through the same decision thresholds. 
+The evaluation of a biometric matcher and a PAD (presentation attack detector), as well as their fusion, is based on a series of metrics that define their effectiveness from different points of view. In particular, the simulator considers their **Receiver Operating Characteristics (ROC) curves**, and the metrics behind them, in order to evaluate them in a quantitative way. A ROC (Receiver Operating Characteristic) curve is a graphical plot that illustrates the discriminative capability of a classification system at various threshold settings. The simulator considers the ROC curves related to the **True Positive Rate** (**TPR**) values at different **False Positive Rate** (**FPR**) values, computed through the same decision thresholds. 
 
 <p align="center">
   <img src="https://github.com/smlacava/wapp/blob/main/ROC.png" width="400" title="ROC curve">
@@ -8,21 +8,21 @@ The evaluation of a biometric matcher and a PAD (presentation attack detector), 
 
 The FPR is represented by different names, depending on the considered system (matcher, PAD, or the integration between them), but always represents the proportion of erroneous attempts (either malicious or not) incorrectly accepted by the system. For example, how many times fingerprints which do not belong to the aimed identity (i.e., impostor attempts) are attributed to such ID in a fingerprint verification system, or how many times a PAD considered fake fingerprints as live ones.
 
-Similarly, the GPR represents the proportion of genuine (i.e., correct) attempts that are accepted by the system with respect to the total number of genuine attempts.
+Similarly, the TPR represents the proportion of genuine (i.e., correct) attempts that are accepted by the system with respect to the total number of genuine attempts.
 
-In order to ease the comprehension, let's analyze the following example. Here, we evaluate FPR and GPR at different thresholds (i.e., 0.1, 0.5, and 0.9), taking into account that the score estimated for the single sample must be strictly higher than such value in order to be considered as positive (predicted ID=1). Therefore, we plot these values on a Cartesian plane, where the x-axis represents the FPR values while the y-axis represents the GPR ones, in order to show the resulting ROC curve.
+In order to ease the comprehension, let's analyze the following example. Here, we evaluate FPR and TPR at different thresholds (i.e., 0, 0.1, 0.5, and 0.9), taking into account that the score estimated for the single sample must be strictly higher than such value in order to be considered as positive (predicted ID=1). Therefore, we plot these values on a Cartesian plane, where the x-axis represents the FPR values while the y-axis represents the GPR ones, in order to show the resulting ROC curve.
 
 <p align="center">
   <img src="https://github.com/smlacava/wapp/blob/main/FPR.png" width="1000" title="Example">
 </p>
 
-From the FPR and the GPR it is possible to compute other two metrics, namely **Genuine Negative Rate** (**GNR**) and **False Negative Rate** (**FNR**), which assess the proportion of negative (impostor) samples correctly classified as negative and the proportion of positive samples wrongly classified as negative, respectively:
+From the FPR and the TPR it is possible to compute other two metrics, namely **True Negative Rate** (**TNR**) and **False Negative Rate** (**FNR**), which assess the proportion of negative (impostor) samples correctly classified as negative and the proportion of positive samples wrongly classified as negative, respectively:
 
 <p align="center">
-  <img src="https://latex.codecogs.com/svg.latex?&space;GNR = 1 - FPR" title="GNR = 1 - FPR" />
+  <img src="https://latex.codecogs.com/svg.latex?&space;GNR = 1 - TPR" title="TNR = 1 - FPR" />
 </p>
 <p align="center">
-  <img src="https://latex.codecogs.com/svg.latex?&space;FNR = 1 - GPR" title="FNR = 1 - GPR" />
+  <img src="https://latex.codecogs.com/svg.latex?&space;FNR = 1 - TPR" title="FNR = 1 - TPR" />
 </p>
 
 These metrics have different names based on the considered system (matcher, PAD, or the fusion between them) and on the different property which is analyzed. Therefore, in the following paragraphs, we introduced them by following the **ISO terminology**.
@@ -31,14 +31,39 @@ These metrics have different names based on the considered system (matcher, PAD,
 
 Also known as **False Acceptance Rate** (**FAR**), the FPR takes the name of **False Match Rate** (**FMR**) when we consider the biometric matcher (e.g., a verification system). Therefore, this metric represents the proportion of impostor attempts that are falsely declared to match an identity that is not the correct one.
 
-Also known as **False Rejection Rate** (**FRR**), the FNR takes the name of **False Non-Match Rate** (**FNMR**) when we consider the biometric matcher. Therefore, this metric represents the proportion of genuine attempts that are falsely declared not to match its own identity.
+Also known as **False Rejection Rate** (**FRR**), the FNR takes the name of **False Non-Match Rate** (**FNMR**) when we consider the biometric matcher. Therefore, this metric represents the proportion of genuine attempts that are falsely declared not to match its own identity. 
+
+The TPR takes instead the name of Genuine Acceptance Rate (GAR). This metric has a similar relationship with the FNMR, corresponding to the FNR, as well:
+
+<p align="center">
+  <img src="https://latex.codecogs.com/svg.latex?&space;GAR = 1 - FNMR" title="GAR = 1 - FNMR" />
+</p>
 
 When considering the performance of a matcher with respect to presentation attacks, it is also useful to consider the **Impostor Attack Presentation Match Rate** (**IAPMR**), also known as **Spoof-False Acceptance Rate** (**SFAR**). This metric represents the proportion of impostor presentation attacks using the same **PAI** (**Presentation Attack Instrument**) species in which the target reference is matched.
 
 
 ## <span style="color:blue">PAD-related terminology</span>
 
+A PAD considers the live samples, or bona fide presentations, as positive (labelled as 1 in the webapp), while the fake samples as negative ones (labelled as 0).
+
+Therefore, the FPR takes the name of **Attack Presentation Classification Error Rate** (**APCER**), representing the proportion of attack presentations using the same PAI species incorrectly classified as bona fide presentations in a specific scenario.
+
+The FNR takes the name of **Bona fide Presentation Classification Error Rate** (**BPCER**) instead, representing the proportion of bona fide presentations incorrectly classified as attack presentations in a specific scenario.
+
+
 ## <span style="color:blue">Integration performance</span>
+
+The system composed of the biometric matcher with embedded PAD can be characterized by the same metrics. In particular, its acceptance rates can be highlighted:
+- the genuine users one (GAR)
+- the zero-effort attacks one (FMR)
+- the presentation attacks one (IAPMR)
+
+Moreover, the system introduces the Global False Match Rate (GFMR), representing the final acceptance rate of the integrated system
+
+
+<p align="center">
+<img src="https://latex.codecogs.com/svg.image?GFMR\begin{pmatrix}M,&space;F\end{pmatrix}&space;=&space;FMR\begin{pmatrix}M,&space;F\end{pmatrix}*\begin{pmatrix}1-w\end{pmatrix}&plus;IAPMR\begin{pmatrix}M,&space;F\end{pmatrix}*w" title="GFMR\begin{pmatrix}M, F\end{pmatrix} = FMR\begin{pmatrix}M, F\end{pmatrix}*\begin{pmatrix}1-w\end{pmatrix}+IAPMR\begin{pmatrix}M, F\end{pmatrix}*w" />
+</p>
 
 ## <span style="color:blue">Other metrics</span>
 CM, EER, AUC
