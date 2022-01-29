@@ -8,9 +8,15 @@ The evaluation of a biometric matcher and a PAD (presentation attack detector), 
 
 The FPR is represented by different names, depending on the considered system (matcher, PAD, or the integration between them), but always represents the proportion of erroneous attempts (either malicious or not) incorrectly accepted by the system. For example, how many times fingerprints which do not belong to the aimed identity are attributed to such ID in a fingerprint verification system, or how many times a PAD considered fake fingerprints as live ones.
 
-Similarly, the GPR represents the proportion of genuine (i.e., correct) attempts which are accepted by the system with respect to the total number of genuine attempts.
+Similarly, the GPR represents the proportion of genuine (i.e., correct) attempts that are accepted by the system with respect to the total number of genuine attempts.
 
+In order to ease the comprehension, let's analyze the following example. Here, we evaluate FPR and GPR at different thresholds (i.e., 0.1, 0.5, and 0.9), taking into account that the score estimated for the single sample must be strictly higher than such value in order to be considered as positive (predicted ID=1). Therefore, we plot these values on a Cartesian plane, where the x-axis represents the FPR values while the y-axis represents the GPR ones, in order to show the resulting ROC curve.
 
+<p align="center">
+  <img src="https://github.com/smlacava/wapp/blob/main/FPR.png" width="1000" title="Example">
+</p>
+
+These metrics have different names based on the considered system (matcher, PAD, or the fusion between them) and on the different property which is analyzed. Therefore, in the following paragraphs, we introduced them by following the ISO terminology (ISO/IEC 30107 and ISO/IEC 19989).
 
 ## <span style="color:blue">Matcher-related terminology</span>
 
