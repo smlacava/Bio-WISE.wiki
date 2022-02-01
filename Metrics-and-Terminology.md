@@ -1,5 +1,9 @@
 # <span style="color:blue">Performance analysis</span>
 
+<p align="center">
+  <img src="https://github.com/smlacava/Bio-WISE/blob/main/biowise_logo.png" width="200" title="Performance">
+</p>
+
 The evaluation of a biometric matcher and a PAD (presentation attack detector), as well as their fusion, is based on a series of metrics that define their effectiveness from different points of view. In particular, the simulator considers their **Receiver Operating Characteristics (ROC) curves**, and the metrics behind them, in order to evaluate them in a quantitative way. A ROC (Receiver Operating Characteristic) curve is a graphical plot that illustrates the discriminative capability of a classification system at various threshold settings. The simulator considers the ROC curves related to the **True Positive Rate** (**TPR**) values at different **False Positive Rate** (**FPR**) values, computed through the same decision thresholds. 
 
 <p align="center">
