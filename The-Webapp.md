@@ -1,5 +1,9 @@
 # <span style="color:blue">Bio-WISE</span>
 
+<p align="center">
+  <img src="https://github.com/smlacava/Bio-WISE/blob/main/biowise_logo.png" width="200" title="Performance">
+</p>
+
 The simulator allows investigating the performance of a matcher and PAD, separately and then fused into the selected scenario, by taking as input the individual ROC (Receiver Operating Characteristic) curves, and provides the ROC of their fusion according to two parameters:
 - The prior probability of being attacked by spoofs **w**
 - The specific operational point chosen for the PAD, set by **APCER ≤ p%** or **BPCER ≤ p%**
