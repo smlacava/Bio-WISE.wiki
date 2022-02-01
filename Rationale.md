@@ -7,7 +7,7 @@ Software-based detection of biometric presentation attacks is also called livene
 To this aim, [**Micheletto et al.**](https://ieeexplore.ieee.org/abstract/document/9579004) proposed a simulator based on the probabilistic modeling of relationships among variables at hand in the case of the sequential fusion of presentation attacks detector and matcher. This simulator takes as input the **ROC curves** of the matcher and the PAD. The output is the whole acceptance rate in its three [essential components: the genuine users one (**GAR**), the zero-effort attacks one (**FMR**), and the presentation attacks one (**IAPMR**)](https://www.sciencedirect.com/science/article/pii/S0031320308002458?casa_token=2Jnc-G0zbOUAAAAA:JcbtHm8DIK9tI06BAVL3MmTXHbe75hRaOB-z57qcO5xChu3ftxb9OIl9zGgVbqGEWguiZQs2). Two parameters are added: the **probability of a presentation attack** (**w** in our [**webapp**](https://livdet.pythonanywhere.com/), [which denotes the relative cost of presentation attacks with respect to zero-effort impostors](https://link.springer.com/chapter/10.1007/978-3-319-92627-8_20)) and the **PAD’s operational point** (**APCER ≤ p%** or **BPCER ≤ p%**). Using this simulator does not require implementing or replicate any PAD algorithm or matching system. This is also what a designer would prefer to do: take the vendors’ individual ROCs and explore the performance achievable according to some expected scenarios. Therefore, since a PAD is tailored over the specific sensor, the simulator helps the designer select the most appropriate technology for the final application’s security level.
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/simulator.png" width="800" title="Web App">
+  <img src="https://github.com/smlacava/Bio-WISE/blob/main/simulator.png" width="800" title="Web App">
 </p>
 
 ## <span style="color:blue">The model</span>
@@ -22,4 +22,4 @@ Where <img src="https://latex.codecogs.com/svg.latex?&space;M = s_{M} > s^*_{M}"
 
 Therefore, we included this simulator into a [webapp](https://livdet.pythonanywhere.com/), which allows users to use it without the need to reproduce such model, in an intuitive and straightforward way. 
 
-Go to the other sections of the [**Wiki**](https://github.com/smlacava/wapp/wiki) for further information about the simulator.
+Go to the other sections of the [**Wiki**](https://github.com/smlacava/Bio-WISE/wiki) for further information about the simulator.
