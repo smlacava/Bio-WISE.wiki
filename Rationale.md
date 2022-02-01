@@ -1,5 +1,9 @@
 # <span style="color:blue">Behind the simulator</span>
 
+<p align="center">
+  <img src="https://github.com/smlacava/Bio-WISE/blob/main/biowise_logo.png" width="200" title="Performance">
+</p>
+
 Software-based detection of biometric presentation attacks is also called liveness detection, or anti-spoofing. In previous years, investigations on the PAD (presentation attack detection) and matching systems' embedding problem considered parallel and sequential combinations of PAD and matcher. However, performance degradation was highlighted after such embedding and, in order to assess if such integrated system is still effective for security applications, it would be necessary to evaluate how much is this degradation. While the sensor characteristic and material adopted are the main variables to evaluate a PAD system, the spoofing attack probability should be considered as well. For example, in consumer applications, such as sensors embedded into smartphones, vendors could hypothesize that presentation attacks are much less likely or not relevant than in high-security applications. Therefore, in order to investigate such embedding problem, it would be necessary to use a tool modeling the presentation attack probability would allow evaluating, for example, the impact of a specific type of attack (e.g., using a specific material for creating fake samples) and the sensor technology on the whole system’s ROC. Thanks to this tool, we would be able to decide for which operational points and conditions the given embedding is worthy to be implemented or not.
 
 ## <span style="color:blue">The simulator</span>
