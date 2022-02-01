@@ -5,18 +5,18 @@ The diffusion of fingerprint **verification systems** for security applications 
 Accordingly, this [**performance simulator**](https://livdet.pythonanywhere.com/) investigates the fusion of PAD into verification systems based on the probabilistic modeling of the relationships among the Receiver Operating Characteristics (ROC) of the two individual systems when PAD and verification stages are implemented sequentially.
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/simulator.png" width="800" title="Web App">
+  <img src="https://github.com/smlacava/Bio-WISE/blob/main/simulator.png" width="800" title="Web App">
 </p>
 
 For this reason, we developed a **web application** making the simulator usable by everybody, in a straightforward, flexible, and widespread way which takes into account the prior probability of being attacked by spoofs and the specific operational point chosen for the PAD for analyzing the performance of verification systems with embedded PAD:
 
 
 <p align="center">
-  <img src="https://github.com/smlacava/wapp/blob/main/performance.png" width="600" title="Performance">
+  <img src="https://github.com/smlacava/Bio-WISE/blob/main/performance.png" width="600" title="Performance">
 </p>
 
 
-Go to the [**Wiki**](https://github.com/smlacava/wapp/wiki) for further information about:
-- The [**rationale**](https://github.com/smlacava/wapp/wiki/Rationale) behind the simulator
-- The [**terminology**](https://github.com/smlacava/wapp/wiki/Metrics-and-Terminology) and the involved metrics
-- How to use the [**webapp**](https://github.com/smlacava/wapp/wiki/The-Webapp)
+Go to the [**Wiki**](https://github.com/smlacava/Bio-WISE/wiki) for further information about:
+- The [**rationale**](https://github.com/smlacava/Bio-WISE/wiki/Rationale) behind the simulator
+- The [**terminology**](https://github.com/smlacava/Bio-WISE/wiki/Metrics-and-Terminology) and the involved metrics
+- How to use the [**webapp**](https://github.com/smlacava/Bio-WISE/wiki/The-Webapp)
