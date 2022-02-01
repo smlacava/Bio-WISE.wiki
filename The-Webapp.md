@@ -1,4 +1,4 @@
-# <span style="color:blue">The Webapp</span>
+# <span style="color:blue">Bio-WISE</span>
 
 The simulator allows investigating the performance of a matcher and PAD, separately and then fused into the selected scenario, by taking as input the individual ROC (Receiver Operating Characteristic) curves, and provides the ROC of their fusion according to two parameters:
 - The prior probability of being attacked by spoofs **w**
